@@ -13,7 +13,9 @@ just stops helping and stays to watch.
 no files read from outside the repository. It holds the entry line as a
 constant and writes it (plus a trailing newline) to `entry.txt` inside the
 output directory: `/output` by default, or `$OUTPUT_DIR` when that
-environment variable is set, so the entry can be tested locally.
+environment variable is set, so the entry can be tested locally. Before
+writing, it validates the line — non-empty, a single line, at most 200
+characters — and exits with an error instead of producing an invalid entry.
 
 Run it:
 
